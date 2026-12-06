@@ -233,7 +233,7 @@ function setupNightwatchSettingsConfig(bloodborneFolderPath, framerateOption) {
 /**
  * Editing content instance bbport.ini
  */
-function setupNightwatchIniConfig(instanceNightwatchContentFolderPath, resolutionOption, upscalingOption, upscalingPresetOption, customResolutionOption, modelLodOption, textureQualityOption) {
+function setupNightwatchIniConfig(instanceNightwatchContentFolderPath, resolutionOption, upscalingOption, upscalingPresetOption, customResolutionOption, modelLodOption, textureQualityOption, framerateOption) {
   Handler.Log("[START setupNightwatchIniConfig]");
 
   var handlerNightwatchInitFilePath = System.IO.Path.Combine(Game.Folder, "bbport.ini");
@@ -248,7 +248,9 @@ function setupNightwatchIniConfig(instanceNightwatchContentFolderPath, resolutio
   var skipIntroLineNumber = Context.FindLineNumberInTextFile(instanceNightwatchInitFilePath, 'skip_intro', Nucleus.SearchType.Contains); 
   var partySplitscreenLineNumber = Context.FindLineNumberInTextFile(instanceNightwatchInitFilePath, 'party_splitscreen', Nucleus.SearchType.Contains); 
   var modelLodLineNumber = Context.FindLineNumberInTextFile(instanceNightwatchInitFilePath, 'model_lod', Nucleus.SearchType.Contains); 
-  var textureQualityLineNumber = Context.FindLineNumberInTextFile(instanceNightwatchInitFilePath, 'texture_quality', Nucleus.SearchType.Contains); 
+  var textureQualityLineNumber = Context.FindLineNumberInTextFile(instanceNightwatchInitFilePath, 'texture_quality', Nucleus.SearchType.Contains);
+  var targetFpsLineNumber = Context.FindLineNumberInTextFile(instanceNightwatchInitFilePath, 'target_fps', Nucleus.SearchType.Contains);
+  var maxDtHzLineNumber = Context.FindLineNumberInTextFile(instanceNightwatchInitFilePath, 'max_dt_hz', Nucleus.SearchType.Contains);
 
   var dict = [ 
     upscalingLineNumber + '|upscaler=' + upscalingOption,
@@ -257,7 +259,9 @@ function setupNightwatchIniConfig(instanceNightwatchContentFolderPath, resolutio
     skipIntroLineNumber + '|skip_intro=1',
     partySplitscreenLineNumber + '|party_splitscreen=1',
     modelLodLineNumber + '|model_lod=' + modelLodOption,
-    textureQualityLineNumber + '|texture_quality=' + textureQualityOption
+    textureQualityLineNumber + '|texture_quality=' + textureQualityOption,
+    targetFpsLineNumber + '|target_fps=' + framerateOption,
+    maxDtHzLineNumber + '|max_dt_hz=' + framerateOption,
   ]; 
 
   Context.ReplaceLinesInTextFile(instanceNightwatchInitFilePath, dict);
@@ -282,7 +286,16 @@ Game.Play = function() {
   var instanceNightwatchContentFolderPath = Context.GetFolder(Nucleus.Folder.InstancedGameFolder);
 
   //Setting up bbport.ini
-  setupNightwatchIniConfig(instanceNightwatchContentFolderPath, resolutionOption, upscalingOption, upscalingPresetOption, customResolutionOption, modelLodOption, textureQualityOption);
+  setupNightwatchIniConfig(
+    instanceNightwatchContentFolderPath, 
+    resolutionOption,
+    upscalingOption, 
+    upscalingPresetOption, 
+    customResolutionOption,
+    modelLodOption, 
+    textureQualityOption, 
+    framerateOption
+  );
   
   Context.StartArguments = "--play";
   Game.ExecutableName = System.IO.Path.Combine(instanceNightwatchContentFolderPath, "engine", "out", "bb-probe.exe");
