@@ -199,6 +199,7 @@ function setupNightwatchSettingsConfig(bloodborneFolderPath, framerateOption) {
   var partyModeLineNumber = Context.FindLineNumberInTextFile(instanceNightwatchSettingsFilePath, 'party_mode', Nucleus.SearchType.Contains); 
   var partyMaxSizeLineNumber = Context.FindLineNumberInTextFile(instanceNightwatchSettingsFilePath, 'party_max', Nucleus.SearchType.Contains); 
   var partyJoinPasswordsSizeLineNumber = Context.FindLineNumberInTextFile(instanceNightwatchSettingsFilePath, 'party_join_passwords', Nucleus.SearchType.Contains); 
+  var partyPortLineNumber = Context.FindLineNumberInTextFile(instanceNightwatchSettingsFilePath, 'party_port', Nucleus.SearchType.Contains); 
 
   Handler.Log("Bloodborne path: " + bloodborneFolderPath);
   Handler.Log("User path: " + instanceNightwatchUserFolderPath);
@@ -214,6 +215,8 @@ function setupNightwatchSettingsConfig(bloodborneFolderPath, framerateOption) {
     partyModeLineNumber + '|  "party_mode": "host",',
     partyMaxSizeLineNumber + '|  "party_max": "' + PlayerList.Count + '",',
     partyJoinPasswordsSizeLineNumber + '|  "party_join_passwords": {"127.0.0.1:9307": "12345"},',
+    partyPortLineNumber + '|  "party_port": "' + (9307 + Context.PlayerID) + '",',
+
   ]; 
 
   Context.ReplaceLinesInTextFile(instanceNightwatchSettingsFilePath, dict);
