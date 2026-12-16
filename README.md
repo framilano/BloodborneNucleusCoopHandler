@@ -15,11 +15,6 @@ Bloodborne handlers for [Nightwatch Co-op](https://github.com/vladtepes22/Nightw
   - [How to install](#how-to-install-1)
   - [Handler Instructions](#handler-instructions-1)
   - [Extra](#extra-1)
-- [bbport](#bbport)
-  - [Features](#features-2)
-  - [How to install](#how-to-install-2)
-  - [Handler Instructions](#handler-instructions-2)
-  - [Extra](#extra-2)
 - [Linux](#linux)
 - [Todo](#todo)
 - [AI Disclaimer](#ai-disclaimer)
@@ -79,10 +74,11 @@ Bloodborne handlers for [Nightwatch Co-op](https://github.com/vladtepes22/Nightw
 - Enable the in-game music only on the first instance, so you won't have music echoing while playing
 - You can import your own save file on all instances and then register them on each profile, the save folder for each player is `C:\Users\<YOUR_USERNAME>\NucleusCoop\<PlayerX>\AppData\Roaming\bbhost\data\saves`. Launch the game after replacing the save files and the server will associate them with the shadnet user you're using. Remember that you can use the [Bloodborne save editor](https://github.com/Noxde/Bloodborne-save-editor) to setup your saves more quickly
 
-# bbport
+# bbport - Deprecated
 
 ## Features
-- **This handler only works with this [bbport fork](https://github.com/Supermedo/bloodborne_pc)**
+- **This handler is now in a deprecated status! BBSC has been merged with Nightwatch. I'll leave it here for historical purposes, last release is [2.0.0](https://github.com/framilano/BloodborneNucleusCoopHandler/releases/tag/2.0.0)**
+- This handler only works with this [bbport fork](https://github.com/Supermedo/bloodborne_pc)
 - Supports [BBSC Seamless Coop](https://github.com/CLSAMG22/BBSC), BBSC only works with [Supermedo fork <= 1.7.8](https://github.com/Supermedo/bloodborne_pc/releases/tag/windows-v1.7.8)
 - This handler works with BBSC offline/online and vanilla coop completely offline (also only with [Supermedo fork <= 1.7.8](https://github.com/Supermedo/bloodborne_pc/releases/tag/windows-v1.7.8))
 - Supports ultrawide resolutions and upscalers
